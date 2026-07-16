@@ -1,0 +1,1 @@
+{"file_id": "e5170666-6bc8-4d21-bd9c-dca153ee1938", "target": "City", "model_type": "random_forest", "metrics": {"accuracy": 0.0, "precision": 0.0, "recall": 0.0, "f1_score": 0.0, "roc_auc": 1.0}, "filename": "customer_analytics_dataset_10_rows (1).csv"}

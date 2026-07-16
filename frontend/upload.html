@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Data Upload & Validation | Smart Customer Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c5c5d3;
+            border-radius: 10px;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#1e3a8a",
+                        "on-tertiary-fixed": "#07006c",
+                        "on-surface-variant": "#444651",
+                        "secondary": "#006c49",
+                        "tertiary": "#0d0097",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "inverse-primary": "#b6c4ff",
+                        "tertiary-container": "#2724b8",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-primary-fixed": "#00164e",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary": "#00236f",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c5c5d3",
+                        "on-primary-container": "#90a8ff",
+                        "on-primary-fixed-variant": "#264191",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-container": "#00714d",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "on-surface": "#0b1c30",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-tertiary-container": "#a1a4ff",
+                        "background": "#f8f9ff",
+                        "surface-tint": "#4059aa",
+                        "secondary-container": "#6cf8bb",
+                        "on-secondary-fixed": "#002113",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed": "#dce1ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#e1e0ff",
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "outline": "#757682",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "stack-sm": "8px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-24 md:pb-0 md:pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-surface-container/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm h-16 flex items-center">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-3 cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">analytics</span>
+<h1 class="font-headline-lg text-primary tracking-tight font-bold">Smart Customer Analytics</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/static/upload.html">Home</a>
+<a class="text-primary font-bold font-body-md" href="/static/upload.html">Upload</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/static/dashboard.html">Dashboard</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/static/ml.html">ML</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="/static/assistant.html">AI Assistant</a>
+</nav>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant/50">
+<img class="w-full h-full object-cover" data-alt="A professional close-up portrait of a high-level executive analyst in a modern office. The lighting is soft and natural, emphasizing a look of intelligence and reliability. The background is a blurred corporate environment with clean architectural lines and subtle blue accents. The overall aesthetic is premium, clean, and high-tech corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC36ht5P-OQ_mwimy0tv1WvruAq3m7n2ob0u3hfPsXwbCDIOL7VdopcOsb11X83KkYohFkfPT4S4SAZhZNdGoYZatgY-cochv2QrpM-Sxc1oy7gKsxriXI3nR4GsNX7xFF6T00n13rA9wuFRC1BofZLVgMIw6UYgmgH8IIV_UtBxttdevGTbMNIZp9i4ec3nPa3hM7dyyJH28E6RL2Pjv2ftWn3hjPY2rjwSzthAQBC9vtCFOyOvxE"/>
+</div>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-on-surface-variant">menu</span>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex flex-col gap-stack-lg mt-4">
+<!-- Hero & Dropzone -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-start">
+<div class="lg:col-span-2 space-y-stack-md">
+<div class="space-y-2">
+<h2 class="font-headline-xl text-headline-xl text-primary">Ingest New Dataset</h2>
+<p class="text-on-surface-variant text-body-md max-w-2xl">Upload your CSV or Excel files for real-time validation and AI-driven quality checks. Ensure your data structure aligns with executive reporting standards.</p>
+</div>
+<!-- Dropzone Component -->
+<div class="relative group cursor-pointer border-2 border-dashed border-outline-variant hover:border-primary/50 bg-white rounded-xl p-stack-lg transition-all duration-300 flex flex-col items-center justify-center text-center gap-4 overflow-hidden" id="dropzone">
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-20 h-20 rounded-full bg-surface-container-low flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-5xl">cloud_upload</span>
+</div>
+<div class="z-10">
+<p class="font-headline-lg text-headline-lg text-on-surface mb-1">Drag and drop file here</p>
+<p class="text-body-sm text-on-surface-variant">Supported formats: .CSV, .XLSX, .XLSM (Max size: 100MB)</p>
+</div>
+<button class="z-10 mt-2 px-8 py-3 bg-primary text-white rounded-full font-semibold shadow-sm active:scale-95 transition-transform" id="selectFileBtn">Select File</button>
+<input accept=",.csv, .xlsx, .xlsm" class="hidden" id="fileInput" type="file"/>
+</div>
+<!-- Processing Status Stepper (Hidden until upload) -->
+<div class="hidden animate-in fade-in slide-in-from-top-4 duration-500 bg-white p-6 rounded-xl border border-outline-variant/30 shadow-sm space-y-6" id="status-stepper">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary animate-spin">sync</span>
+<span class="font-bold text-on-surface">Validating dataset...</span>
+</div>
+<span class="text-body-sm text-on-surface-variant" id="progressText">0% Complete</span>
+</div>
+<div class="relative h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-primary w-[0%] transition-all duration-700 ease-out" id="progressBar"></div>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<div class="flex flex-col gap-2">
+<div class="h-1 rounded-full bg-secondary"></div>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest text-center">Structure</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-1 rounded-full bg-secondary"></div>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest text-center">Parsing</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-1 rounded-full bg-primary-fixed-dim animate-pulse"></div>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest text-center">Validation</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-1 rounded-full bg-surface-container"></div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest text-center">Report</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quality Sidebar Summary -->
+<div class="glass-panel border border-outline-variant/50 rounded-xl p-stack-md flex flex-col gap-stack-md shadow-lg h-full">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-lg text-headline-lg text-primary">Data Quality</h3>
+<span class="material-symbols-outlined text-on-surface-variant">info</span>
+</div>
+<div class="rounded-xl border border-outline-variant/20 bg-surface-container-low p-3 text-sm text-on-surface-variant">
+<strong>Active dataset:</strong> <span id="activeUploadDataset">None selected</span>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Stat Card -->
+<div class="bg-white/50 p-4 rounded-lg border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-error/10 text-error rounded-lg">
+<span class="material-symbols-outlined">error</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface-variant">Missing Values</p>
+<p class="text-headline-lg font-bold" id="missingCount">-</p>
+</div>
+</div>
+<span class="text-error font-bold text-sm" id="missingPct">-</span>
+</div>
+<div class="bg-white/50 p-4 rounded-lg border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-secondary/10 text-secondary rounded-lg">
+<span class="material-symbols-outlined">filter_none</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface-variant">Duplicates</p>
+<p class="text-headline-lg font-bold" id="duplicateCount">-</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+<div class="bg-white/50 p-4 rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-3 mb-3">
+<div class="p-2 bg-primary/10 text-primary rounded-lg">
+<span class="material-symbols-outlined">rule</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface-variant">Validation Status</p>
+<p class="text-body-md font-bold text-primary" id="validationStatus">-</p>
+</div>
+</div>
+<div class="space-y-2" id="validationDetails"></div>
+</div>
+</div>
+<div class="mt-auto pt-4">
+<div class="w-full h-32 rounded-lg bg-cover bg-center" data-alt="A clean, minimalist 3D rendering of a glass sphere surrounded by floating data fragments and glowing emerald nodes. The scene is bright and airy, representing high-quality data. Soft shadows and a slight blue tint create a sophisticated tech atmosphere. Minimalist corporate art style with soft bokeh background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlUh4TnQNsopJeLhQh51XJysCqbKO4ylQoNwf9zvxfYCT11N4oR4BwTHclchozWvojTm8OI6xSEi-k4Cyx2LzcUEeDuCaiSRjNYoCKMlYjY-X6SJBFyZhAn2T22f0f3aRGwSfsqx_Pa8OQmWi_q6j9REzSXPKYNJ0f1Q5s8XMUaJUr2L8RvWZRR5pOAnIGUVHTcMPEOW_2TIg5w0vxDx4iLjJ14Z8XqoFndz9eoYsYPjRzRNn6tpU')"></div>
+</div>
+</div>
+</section>
+<!-- Imported datasets -->
+<section class="mt-6">
+    <h3 class="font-headline-lg">Imported Datasets</h3>
+    <div id="uploadsList" class="grid gap-2 mt-2"></div>
+</section>
+<!-- Dataset Preview Section -->
+<section class="space-y-stack-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<h3 class="font-headline-lg text-headline-lg text-primary">Dataset Preview</h3>
+<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant rounded text-[10px] font-bold" id="previewFilename">SAMPLE_JAN_2024.CSV</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors" id="filterBtn">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors" id="downloadPreviewBtn">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse min-w-[800px]" id="previewTable">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/30" id="previewHeader"></tr>
+</thead>
+<tbody class="text-body-sm" id="previewBody"></tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container-lowest flex items-center justify-between border-t border-outline-variant/20">
+<p class="text-body-sm text-on-surface-variant" id="previewFooter">Showing 0 rows</p>
+<div class="flex items-center gap-2">
+<button class="p-1.5 rounded border border-outline-variant hover:bg-surface-container transition-colors opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<span class="text-body-sm font-bold">1</span>
+<button class="p-1.5 rounded border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Error Handling Toast (Mockup) -->
+<div class="hidden fixed bottom-24 right-4 md:bottom-8 md:right-8 bg-error text-white p-4 rounded-xl shadow-2xl flex items-center gap-4 z-50 animate-in fade-in slide-in-from-right-10 duration-300" id="error-toast">
+<span class="material-symbols-outlined">warning</span>
+<div>
+<p class="font-bold text-sm">Invalid Format Detected</p>
+<p class="text-xs opacity-90">File must be encoded in UTF-8. Please re-save your Excel as .CSV (UTF-8).</p>
+</div>
+<button class="ml-4 hover:scale-110 transition-transform" onclick="document.getElementById('error-toast').classList.add('hidden')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/70 backdrop-blur-xl border-t border-outline-variant/30 h-20 flex justify-around items-center px-2 pb-safe z-50 rounded-t-xl shadow-lg">
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="font-label-caps text-[10px] mt-1">Upload</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-[10px] mt-1">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-[10px] mt-1">ML</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-caps text-[10px] mt-1">Reports</span>
+</div>
+</nav>
+<!-- AI Floating Assistant -->
+<div class="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-40">
+<button class="w-14 h-14 rounded-full bg-primary text-white shadow-xl flex items-center justify-center active:scale-90 transition-transform group relative" id="aiBtn">
+<div class="absolute inset-0 bg-secondary rounded-full animate-ping opacity-20 group-hover:opacity-40"></div>
+<span class="material-symbols-outlined text-3xl">smart_toy</span>
+</button>
+</div><script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="/static/backend-bridge.js"></script><script>
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('fileInput');
+        const stepper = document.getElementById('status-stepper');
+        const errorToast = document.getElementById('error-toast');
+
+        document.getElementById('selectFileBtn').addEventListener('click', () => fileInput.click());
+
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('border-primary', 'bg-primary/5');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('border-primary', 'bg-primary/5');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('border-primary', 'bg-primary/5');
+            handleFileUpload(e.dataTransfer.files[0]);
+        });
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                handleFileUpload(fileInput.files[0]);
+            }
+        });
+
+        function showProgress(pct){
+            stepper.classList.remove('hidden');
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressText').innerText = pct + '% Complete';
+        }
+
+        let currentFileMeta = null;
+
+        async function handleFileUpload(file){
+            try{
+                showProgress(10);
+                const form = new FormData();
+                form.append('file', file);
+                const res = await axios.post('/upload', form, {headers: {'Content-Type':'multipart/form-data'}});
+                const meta = res.data.meta;
+                const summary = res.data.summary;
+                const previewRows = res.data.preview || [];
+                currentFileMeta = meta;
+                // persist last uploaded file id for other pages
+                try{ localStorage.setItem('insightai_file_id', meta.file_id); localStorage.setItem('insightai_filename', meta.filename); }catch(e){}
+                // fill UI
+                document.getElementById('missingCount').innerText = summary.missing_values;
+                document.getElementById('duplicateCount').innerText = summary.duplicates;
+                document.getElementById('validationStatus').innerText = summary.data_quality_score < 70 ? 'Needs Attention' : 'Good';
+                const details = document.getElementById('validationDetails');
+                details.innerHTML = '';
+                if(summary.data_quality_score < 70){
+                    const el = document.createElement('div'); el.className='flex items-center gap-2 text-body-sm text-on-surface'; el.innerText='Please review missing values and types.'; details.appendChild(el);
+                }
+                document.getElementById('previewFilename').innerText = meta.filename;
+                populatePreviewTable(previewRows);
+                showProgress(100);
+            }catch(err){
+                console.error(err);
+                errorToast.classList.remove('hidden');
+                showProgress(0);
+            }
+        }
+
+        function populatePreviewTable(rows){
+            const header = document.getElementById('previewHeader');
+            const body = document.getElementById('previewBody');
+            header.innerHTML = '';
+            body.innerHTML = '';
+            if(!rows || rows.length === 0){
+                document.getElementById('previewFooter').innerText = 'No rows to preview';
+                return;
+            }
+            const columns = Object.keys(rows[0]);
+            columns.forEach(col => {
+                const th = document.createElement('th');
+                th.className = 'px-4 py-3 text-on-surface-variant font-semibold';
+                th.innerText = col;
+                header.appendChild(th);
+            });
+            rows.forEach(row => {
+                const tr = document.createElement('tr');
+                columns.forEach(col => {
+                    const td = document.createElement('td');
+                    td.className = 'px-4 py-3 border-t border-outline-variant/20';
+                    td.innerText = row[col] === null || row[col] === undefined ? '' : row[col];
+                    tr.appendChild(td);
+                });
+                body.appendChild(tr);
+            });
+            document.getElementById('previewFooter').innerText = `Showing ${rows.length} rows`;
+        }
+
+        async function refreshUploadsList(){
+            try{
+                const res = await axios.get('/uploads');
+                const list = res.data.uploads || [];
+                const container = document.getElementById('uploadsList');
+                if(!container) return;
+                container.innerHTML = '';
+                list.forEach(m => {
+                    const el = document.createElement('div');
+                    el.className = 'p-2 bg-white rounded border flex items-center justify-between';
+                    el.innerHTML = `<div><div class="font-bold">${m.filename}</div><div class="text-xs text-on-surface-variant">id: ${m.file_id}</div></div>`;
+                    const btn = document.createElement('button');
+                    btn.className = 'px-3 py-1 bg-primary text-white rounded';
+                    btn.innerText = 'Set Active';
+                    btn.addEventListener('click', ()=>{
+                        localStorage.setItem('insightai_file_id', m.file_id);
+                        localStorage.setItem('insightai_filename', m.filename);
+                        refreshUploadsList();
+                        updateActiveUploadDataset();
+                        alert('Active dataset set: ' + m.filename);
+                    });
+                    el.appendChild(btn);
+                    container.appendChild(el);
+                });
+            }catch(e){
+                console.error('failed to list uploads', e);
+            }
+        }
+
+        function updateActiveUploadDataset(){
+            const storedFileId = localStorage.getItem('insightai_file_id');
+            const storedFilename = localStorage.getItem('insightai_filename');
+            const label = document.getElementById('activeUploadDataset');
+            if(storedFileId){
+                label.innerHTML = `<strong>${storedFilename || storedFileId}</strong> <span class="text-[12px] text-on-surface-variant">(${storedFileId})</span>`;
+            } else {
+                label.innerText = 'None selected';
+            }
+        }
+
+        // load uploads list on start
+        document.addEventListener('DOMContentLoaded', () => {
+            refreshUploadsList();
+            updateActiveUploadDataset();
+            const storedName = localStorage.getItem('insightai_filename');
+            if(storedName) document.getElementById('previewFilename').innerText = storedName;
+        });
+    </script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="/static/backend-bridge.js"></script>
+</body></html>

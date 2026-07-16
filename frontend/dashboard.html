@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Customer Analytics - Executive Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#1e3a8a",
+                    "on-tertiary-fixed": "#07006c",
+                    "on-surface-variant": "#444651",
+                    "secondary": "#006c49",
+                    "tertiary": "#0d0097",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "inverse-primary": "#b6c4ff",
+                    "tertiary-container": "#2724b8",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-primary-fixed": "#00164e",
+                    "secondary-fixed": "#6ffbbe",
+                    "primary": "#00236f",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "surface-bright": "#f8f9ff",
+                    "inverse-surface": "#213145",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c5c5d3",
+                    "on-primary-container": "#90a8ff",
+                    "on-primary-fixed-variant": "#264191",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#e5eeff",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary-container": "#00714d",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-tertiary-fixed-variant": "#2f2ebe",
+                    "on-surface": "#0b1c30",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-tertiary-container": "#a1a4ff",
+                    "background": "#f8f9ff",
+                    "surface-tint": "#4059aa",
+                    "secondary-container": "#6cf8bb",
+                    "on-secondary-fixed": "#002113",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-high": "#dce9ff",
+                    "primary-fixed": "#dce1ff",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#e1e0ff",
+                    "surface": "#f8f9ff",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "outline": "#757682",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "stack-sm": "8px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "data-mono": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            color: #0b1c30;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.04);
+        }
+        .ai-pulse {
+            box-shadow: 0 0 0 0 rgba(111, 251, 190, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(111, 251, 190, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(111, 251, 190, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(111, 251, 190, 0); }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-surface-container/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm h-16">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-full w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-stack-sm cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary font-headline-lg" data-icon="analytics">analytics</span>
+<h1 class="font-headline-lg text-primary tracking-tight font-bold">Smart Customer Analytics</h1>
+</div>
+<div class="hidden md:flex items-center gap-gutter">
+<nav class="flex gap-stack-lg">
+<a class="text-primary font-bold font-label-caps text-label-caps" href="/static/upload.html">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="/static/dashboard.html">Dashboard</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="/static/ml.html">ML</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps" href="/static/assistant.html">AI Assistant</a>
+</nav>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution corporate avatar of a senior male executive in a sharp navy suit, looking directly at the camera with a confident, friendly expression. The background is a blurred high-end office environment with soft, natural lighting, maintaining the premium analytical and dependable brand personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVFvwYD_7FHHd9XbtwCA4COADuSjuvJUCuxVTVO3YPjAe0fJlAcjMJFN8iZUMyFTAkDDfEfAg_OhRLtT8W8OHB1GWJ9mt7lxyNkGx3JzUdGs_y-oSMoI2YEzrj_Jbrhf_sg75CMqm4cbOrLPX90G0l6v6txBmZSolKKeZFFdW4lTho6uVlW5ZeMEatlULIu6HPpekEGK0ZwQH0hNY320Cq8de-BuL2RKiWgTebBNF4raCm4B-3O5s"/>
+</div>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="menu">menu</span>
+</div>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-stack-lg">
+<!-- KPI Row -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Revenue -->
+<div class="glass-card p-stack-lg rounded-xl flex flex-col gap-stack-sm relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-caps text-label-caps">Revenue</span>
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+</div>
+<div class="font-headline-lg text-primary" id="kpiRevenue">$1,284,500</div>
+<div class="flex items-center gap-1 text-on-secondary-fixed-variant font-body-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span id="kpiRevenueDelta">12.5% vs last month</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-125 transition-transform duration-500">
+<span class="material-symbols-outlined text-[80px]" data-icon="payments">payments</span>
+</div>
+</div>
+<!-- Growth -->
+<div class="glass-card p-stack-lg rounded-xl flex flex-col gap-stack-sm relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-caps text-label-caps">Customer Growth</span>
+<span class="material-symbols-outlined text-primary" data-icon="group_add">group_add</span>
+</div>
+<div class="font-headline-lg text-primary" id="kpiGrowth">+8.4%</div>
+<div class="flex items-center gap-1 text-on-secondary-fixed-variant font-body-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span id="kpiGrowthNote">420 new leads this week</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-125 transition-transform duration-500">
+<span class="material-symbols-outlined text-[80px]" data-icon="group_add">group_add</span>
+</div>
+</div>
+<!-- Active Customers -->
+<div class="glass-card p-stack-lg rounded-xl flex flex-col gap-stack-sm relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-caps text-label-caps">Active Users</span>
+<span class="material-symbols-outlined text-primary" data-icon="person_play">person_play</span>
+</div>
+<div class="font-headline-lg text-primary" id="kpiActiveUsers">42.1K</div>
+<div class="flex items-center gap-1 text-on-secondary-fixed-variant font-body-sm">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span id="kpiActiveUsersNote">Stable retention</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-125 transition-transform duration-500">
+<span class="material-symbols-outlined text-[80px]" data-icon="person_play">person_play</span>
+</div>
+</div>
+<!-- Churn Risk -->
+<div class="glass-card p-stack-lg rounded-xl flex flex-col gap-stack-sm relative overflow-hidden group hover:scale-[1.02] transition-transform duration-300">
+<div class="flex justify-between items-start">
+<span class="text-on-surface-variant font-label-caps text-label-caps">Churn Risk</span>
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="font-headline-lg text-error" id="kpiChurn">2.1%</div>
+<div class="flex items-center gap-1 text-error font-body-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_down">trending_down</span>
+<span id="kpiChurnNote">0.4% increase</span>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:scale-125 transition-transform duration-500">
+<span class="material-symbols-outlined text-[80px]" data-icon="warning">warning</span>
+</div>
+</div>
+</section>
+<!-- AI Insight Section -->
+<section class="w-full">
+<div class="glass-card rounded-2xl p-stack-lg border-l-4 border-l-secondary-fixed flex flex-col md:flex-row gap-gutter items-center overflow-hidden relative">
+<div class="absolute top-0 right-0 p-4 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined text-[120px] text-secondary" data-icon="psychology">psychology</span>
+</div>
+<div class="flex-shrink-0 bg-secondary-container p-4 rounded-xl">
+<span class="material-symbols-outlined text-on-secondary-container text-4xl" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="flex-grow space-y-2 relative z-10">
+<h2 class="font-headline-lg text-primary flex items-center gap-2">
+                        Executive AI Summary
+                        <span class="bg-secondary-fixed text-on-secondary-fixed-variant text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Live</span>
+</h2>
+<p class="font-body-md text-on-surface-variant max-w-4xl">
+                        Based on Q3 activity, revenue is trending <strong class="text-secondary">12% above target</strong>, driven primarily by the Enterprise segment. However, we've identified a growing churn risk in the Mid-Market sector. AI recommends initiating a high-touch engagement campaign for customers with low feature adoption rates in the next 7 days.
+                    </p>
+<div class="flex gap-stack-md pt-2">
+<button id="fullAnalysisBtn" class="bg-primary text-white px-4 py-2 rounded-lg font-label-caps text-label-caps flex items-center gap-2 hover:bg-primary-container transition-all active:scale-95">
+                            Full Analysis <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+                        </button>
+<button id="dashboardRefreshBtn" class="border border-outline text-on-surface-variant px-4 py-2 rounded-lg font-label-caps text-label-caps hover:bg-surface-container transition-all active:scale-95">
+                            Refresh KPIs
+                        </button>
+<button class="border border-outline text-on-surface-variant px-4 py-2 rounded-lg font-label-caps text-label-caps hover:bg-surface-container transition-all active:scale-95">
+                            Export Insights
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+async function loadDashboardKPIs(){
+    const fileId = localStorage.getItem('insightai_file_id');
+    if(!fileId){
+        return;
+    }
+    try{
+        const res = await axios.get(`/insights?file_id=${encodeURIComponent(fileId)}`);
+        const d = res.data;
+        document.getElementById('kpiRevenue').innerText = d.revenue != null ? `$${d.revenue.toLocaleString()}` : 'N/A';
+        document.getElementById('kpiRevenueDelta').innerText = d.revenue_delta_pct != null ? `${d.revenue_delta_pct}% vs last month` : 'Dataset insights loaded';
+        document.getElementById('kpiGrowth').innerText = d.active_users != null ? `+${((d.active_users / 1000).toFixed(1))}%` : '+0.0%';
+        document.getElementById('kpiGrowthNote').innerText = d.notes || 'Insights available from dataset';
+        document.getElementById('kpiActiveUsers').innerText = d.active_users != null ? d.active_users.toLocaleString() : 'N/A';
+        document.getElementById('kpiActiveUsersNote').innerText = d.top_product ? `Top product: ${d.top_product}` : 'No product metric available';
+        document.getElementById('kpiChurn').innerText = d.churn_risk_pct != null ? `${d.churn_risk_pct}%` : 'N/A';
+        document.getElementById('kpiChurnNote').innerText = d.notes || 'Review churn risk for active dataset';
+    }catch(err){
+        console.error('Failed to load dashboard KPIs', err);
+    }
+}
+
+document.getElementById('fullAnalysisBtn').addEventListener('click', async function(){
+    const fileId = localStorage.getItem('insightai_file_id');
+    if(!fileId){
+        alert('Please select an active dataset on the Upload page first.');
+        return;
+    }
+    try{
+        const res = await axios.get(`/insights?file_id=${encodeURIComponent(fileId)}`);
+        const d = res.data;
+        alert('Insights:\n' + JSON.stringify(d, null, 2));
+    }catch(err){
+        console.error(err);
+        alert('Failed to fetch insights');
+    }
+});
+
+document.getElementById('dashboardRefreshBtn').addEventListener('click', async function(){
+    await loadDashboardKPIs();
+});
+
+document.addEventListener('DOMContentLoaded', async function(){
+    await loadDashboardKPIs();
+});
+</script>
+<!-- Main Dashboard Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Sales Trends Chart (Bento Card Large) -->
+<div class="lg:col-span-8 glass-card rounded-2xl p-stack-lg flex flex-col gap-stack-md">
+<div class="flex justify-between items-center">
+<div>
+<h3 class="font-headline-lg text-primary">Sales Trends</h3>
+<p class="text-body-sm text-on-surface-variant">Annual revenue forecasting and historical data</p>
+</div>
+<select class="bg-surface-container-low border-none rounded-lg text-label-caps font-label-caps px-4 focus:ring-2 focus:ring-primary">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<div class="chart-container flex items-end justify-between gap-2 px-2 pt-10">
+<!-- Simulated Bar/Line Chart with CSS -->
+<div class="flex-1 bg-primary/10 rounded-t-lg relative group h-[40%] hover:bg-primary/30 transition-all">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 font-data-mono text-[10px] hidden group-hover:block">$140k</div>
+</div>
+<div class="flex-1 bg-primary/10 rounded-t-lg relative group h-[60%] hover:bg-primary/30 transition-all">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 font-data-mono text-[10px] hidden group-hover:block">$180k</div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group h-[55%] hover:bg-primary/40 transition-all"></div>
+<div class="flex-1 bg-primary/30 rounded-t-lg relative group h-[75%] hover:bg-primary/50 transition-all"></div>
+<div class="flex-1 bg-primary/40 rounded-t-lg relative group h-[90%] hover:bg-primary/60 transition-all"></div>
+<div class="flex-1 bg-primary/25 rounded-t-lg relative group h-[65%] hover:bg-primary/45 transition-all"></div>
+<div class="flex-1 bg-primary/50 rounded-t-lg relative group h-[95%] hover:bg-primary/70 transition-all border-t-2 border-primary">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 font-data-mono text-[10px] font-bold text-primary">$284k</div>
+</div>
+</div>
+<div class="flex justify-between text-label-caps text-on-surface-variant px-2 border-t pt-2">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
+</div>
+</div>
+<!-- Customer Segments (Bento Card Small) -->
+<div class="lg:col-span-4 glass-card rounded-2xl p-stack-lg flex flex-col gap-stack-md">
+<h3 class="font-headline-lg text-primary">Customer Segments</h3>
+<div class="flex-grow flex flex-col justify-center items-center py-4">
+<!-- CSS Donut Chart -->
+<div class="w-40 h-40 rounded-full border-[16px] border-primary-container relative flex items-center justify-center">
+<div class="absolute inset-0 rounded-full border-[16px] border-secondary border-t-transparent border-l-transparent -rotate-45"></div>
+<div class="text-center">
+<div class="font-headline-lg text-primary">42.1K</div>
+<div class="text-label-caps text-on-surface-variant">Users</div>
+</div>
+</div>
+<div class="w-full mt-6 space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-body-sm">Enterprise</span>
+</div>
+<span class="font-data-mono">65%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="text-body-sm">SME</span>
+</div>
+<span class="font-data-mono">25%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-surface-dim"></div>
+<span class="text-body-sm">Startup</span>
+</div>
+<span class="font-data-mono">10%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions & Secondary Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Quick Actions -->
+<div class="glass-card rounded-2xl p-stack-lg">
+<h3 class="font-headline-lg text-primary mb-stack-md">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-stack-md">
+<button class="flex items-center gap-stack-sm p-4 bg-white/50 border border-outline-variant hover:border-primary hover:bg-primary/5 rounded-xl transition-all group">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-container/10 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors" data-icon="description">description</span>
+<span class="font-body-md font-semibold text-on-surface">Generate Report</span>
+</button>
+<button class="flex items-center gap-stack-sm p-4 bg-white/50 border border-outline-variant hover:border-primary hover:bg-primary/5 rounded-xl transition-all group">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-container/10 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors" data-icon="chat_bubble">chat_bubble</span>
+<span class="font-body-md font-semibold text-on-surface">Ask AI</span>
+</button>
+<button class="flex items-center gap-stack-sm p-4 bg-white/50 border border-outline-variant hover:border-primary hover:bg-primary/5 rounded-xl transition-all group">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-container/10 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors" data-icon="person_search">person_search</span>
+<span class="font-body-md font-semibold text-on-surface">Segment Data</span>
+</button>
+<button class="flex items-center gap-stack-sm p-4 bg-white/50 border border-outline-variant hover:border-primary hover:bg-primary/5 rounded-xl transition-all group">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-container/10 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors" data-icon="notifications">notifications</span>
+<span class="font-body-md font-semibold text-on-surface">Set Alerts</span>
+</button>
+</div>
+</div>
+<!-- Image Asset / Atmospheric Visual -->
+<div class="rounded-2xl overflow-hidden relative min-h-[250px] shadow-lg group">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A futuristic, high-tech command center visualization with glowing data streams, holographic globe, and abstract digital interfaces. The lighting is dominated by deep primary blues and vibrant emerald accents, creating an atmosphere of advanced technological control and visionary data analysis. Cinematic depth of field and premium corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMzRnhhpjHt5V6KyyIEKK-Qm63oSbMkQUvnoIoYYm8IsqZriKxAFKvn_G1xzghcCg7LFFsFef57GoaTFYtQovmAApuffU4_c0lKXbqRr7nMpY9jsCwAnhC4bRacImVd4kpOPtszX4Y_wsLGgf4E8nwWJSznheIbRLITc1QFEIiDtqz1Weyt8MTZz5dWDD1ulcRadbTcz3a6l2GSsd_FP-l_FXdvy93b0c70Z8UlipylowQtnKou28"/>
+<div class="absolute bottom-0 left-0 p-stack-lg z-20 text-white">
+<h4 class="font-headline-lg">Global Reach Analysis</h4>
+<p class="text-body-sm opacity-90">View real-time expansion metrics across 42 international territories.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-2 pb-safe h-20 bg-white/70 dark:bg-inverse-surface/70 backdrop-blur-xl border-t border-outline-variant/30 shadow-lg z-50 rounded-t-xl">
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 active:scale-90 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-[10px]">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary active:scale-90 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="font-label-caps text-[10px]">Upload</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary active:scale-90 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-[10px]">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary active:scale-90 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-caps text-[10px]">ML</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary active:scale-90 transition-all duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-caps text-[10px]">Reports</span>
+</div>
+</nav>
+<!-- Floating AI Assistant -->
+<div class="fixed bottom-24 right-margin-mobile md:bottom-8 md:right-margin-desktop z-[70]">
+<button class="ai-pulse w-16 h-16 rounded-full bg-secondary text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all group">
+<span class="material-symbols-outlined text-3xl" data-icon="smart_toy">smart_toy</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 bg-error rounded-full border-2 border-white"></span>
+<!-- Floating Tooltip -->
+<div class="absolute right-20 bg-white text-on-surface px-4 py-2 rounded-xl shadow-xl border border-outline-variant opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap font-body-sm">
+                Need deep analysis? <strong>Ask me.</strong>
+</div>
+</button>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple ripple-like effect on KPI cards
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.borderColor = 'rgba(30, 58, 138, 0.4)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                });
+            });
+
+            // Active nav logic (Simulated)
+            const navItems = document.querySelectorAll('.md\\:flex a');
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    navItems.forEach(i => i.className = 'text-on-surface-variant hover:text-primary transition-colors font-label-caps text-label-caps');
+                    e.currentTarget.className = 'text-primary font-bold font-label-caps text-label-caps';
+                });
+            });
+        });
+    </script>
+</body></html>

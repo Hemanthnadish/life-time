@@ -1,0 +1,11 @@
+Customer_ID,Customer_Name,Age,Gender,City,Product,Category,Quantity,Unit_Price,Total_Amount,Purchase_Date,Payment_Method,Membership,Purchase_Frequency,Customer_Tenure,Discount_Used,Satisfaction_Score,Last_Purchase_Days,Monthly_Income,Region,Customer_Lifetime_Value,prediction
+CUST0001,Customer_1,65,Female,Chennai,Camera,Electronics,1,3778,3778,2024-08-16,Card,Platinum,7,87,Yes,5,217,23331,North,12157.75,Chennai
+CUST0002,Customer_2,19,Male,Madurai,Phone,Electronics,5,79407,397035,2025-03-05,Card,Gold,38,36,Yes,2,358,125785,East,2228290.43,Coimbatore
+CUST0003,Customer_3,23,Female,Coimbatore,Phone,Electronics,3,13896,41688,2025-01-02,Cash,Platinum,17,104,Yes,4,275,47722,West,126081.29,Coimbatore
+CUST0004,Customer_4,54,Male,Coimbatore,Headphones,Accessories,5,47900,239500,2024-02-16,Card,Gold,6,110,Yes,1,195,87869,West,2458203.52,Coimbatore
+CUST0005,Customer_5,40,Male,Bangalore,Headphones,Accessories,2,49020,98040,2025-11-30,UPI,Platinum,41,22,Yes,2,237,114471,East,1457247.3,Bangalore
+CUST0006,Customer_6,61,Female,Coimbatore,Camera,Electronics,5,29285,146425,2024-08-22,UPI,Gold,26,35,Yes,2,291,97490,South,1540493.89,Coimbatore
+CUST0007,Customer_7,34,Male,Chennai,Watch,Wearables,4,19226,76904,2025-07-28,Cash,Platinum,38,55,No,3,113,51262,West,244694.87,Chennai
+CUST0008,Customer_8,58,Male,Hyderabad,Laptop,Electronics,1,20533,20533,2025-09-02,UPI,Gold,25,77,No,5,129,160024,North,222653.37,Hyderabad
+CUST0009,Customer_9,59,Female,Coimbatore,Laptop,Electronics,5,35473,177365,2024-10-27,Net Banking,Silver,30,1,No,5,92,148085,North,2361923.84,Chennai
+CUST0010,Customer_10,27,Female,Chennai,Headphones,Accessories,5,26571,132855,2025-07-06,UPI,Platinum,21,63,Yes,1,186,95612,South,365753.42,Chennai

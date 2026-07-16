@@ -1,0 +1,16 @@
+Customer_ID,Name,Age,Gender,City,Purchase_Date,Product,Category,Quantity,Price,Total_Amount,Payment,Rating,Email
+C001,Ravi,25,Male,Chennai,12-01-2024,Laptop,Electronics,1,55000,55000,UPI,5,ravi@gmail.com
+C002,Priya,29,Female,Madurai,15-01-2024,Mobile,Electronics,2,20000,40000,Card,4,priya@gmail.com
+C003,Arun,,Male,Trichy,18-01-2024,Shoes,Fashion,3,2500,7500,Cash,5,arun@gmail.com
+C004,Meena,22,Female,Chennai,20-01-2024,Saree,Fashion,1,3500,3500,UPI,4,meena@gmail.com
+C005,Kumar,45,Male,Coimbatore,22-01-2024,TV,Electronics,1,45000,45000,Card,5,kumar@gmail.com
+C006,Lakshmi,32,Female,Salem,24-01-2024,Mixer,Home,2,3500,7000,UPI,3,lakshmi@gmail.com
+C007,Ravi,25,Male,Chennai,12-01-2024,Laptop,Electronics,1,55000,55000,UPI,5,ravi@gmail.com
+C008,Divya,28,Female,Madurai,26-01-2024,Phone,Electronics,-1,18000,-18000,Cash,4,divya@gmail.com
+C009,Ajay,150,Male,Chennai,28-01-2024,Watch,Fashion,1,2000,2000,Card,6,ajay@gmail
+C010,Sneha,31,Female,Bangalore,30-01-2024,Fridge,Home,1,35000,35000,Cash,5,sneha@gmail.com
+C011,Vijay,27,Male,Chennai,31-01-2024,Laptop,Electronics,2,56000,112000,UPI,4,vijay@gmail.com
+C012,Pooja,29,Female,Delhi,02-02-2024,Shoes,Fashion,2,2600,5200,Card,5,pooja@gmail.com
+C013,Hari,24,Male,Chennai,03-02-2024,Mobile,Electronics,1,21000,21000,UPI,4,hari@gmail.com
+C014,Nisha,26,Female,Mumbai,04-02-2024,Blender,Home,1,4200,4200,Cash,3,nisha@gmail.com
+C015,Rahul,35,Male,Chennai,05-02-2024,TV,Electronics,1,47000,47000,Card,5,rahul@gmail.com
